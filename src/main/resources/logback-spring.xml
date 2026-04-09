@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <!-- Console pattern with tracing + baggage -->
+    <property name="CONSOLE_LOG_PATTERN"
+              value="%d{HH:mm:ss.SSS} [%X{traceId:-}-%X{spanId:-}] [user-id=%X{user-id:-}] [iv-user=%X{iv-user:-}] [X-LE-CIF=%X{X-LE-CIF:-}] %marker %-5level %logger  - %msg%n"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+        <!--<configuration>-->
+
+        <!--    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>-->
+
+        <!--    <appender name="CONSOLE_JSON" class="ch.qos.logback.core.ConsoleAppender">-->
+        <!--        <encoder class="net.logstash.logback.encoder.LogstashEncoder">-->
+
+        <!--            &lt;!&ndash; Include MDC (traceId, spanId, baggage, etc.) &ndash;&gt;-->
+        <!--            <includeMdc>true</includeMdc>-->
+
+        <!--            &lt;!&ndash; Optional: customize field names &ndash;&gt;-->
+        <!--            <fieldNames>-->
+        <!--                <timestamp>timestamp</timestamp>-->
+        <!--                <message>message</message>-->
+        <!--                <logger>logger</logger>-->
+        <!--                <thread>thread</thread>-->
+        <!--                <level>level</level>-->
+        <!--            </fieldNames>-->
+
+        <!--        </encoder>-->
+        <!--    </appender>-->
+
+        <!--    <root level="INFO">-->
+        <!--        <appender-ref ref="CONSOLE_JSON"/>-->
+        <!--    </root>-->
+
+        <!--</configuration>-->

@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: saga-orchestration-pattern
+
+  kafka:
+    enabled: true
+    bootstrap-servers: localhost:9092
+    consumer:
+
+      auto-offset-reset: earliest
+      max-poll-records: 1000
+      #      fetch-min-size: 500
+      enable-auto-commit: false
+      group-id: orchestration-group-id
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      fetch-min-size: 10MB
+      fetch-max-wait: 300ms
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  jms:
+    enabled: false
+
+resilience4j:
+  thread-pool-bulkhead:
+    instances:
+      orderService:
+        max-thread-pool-size: 2
+        keep-alive-duration: 1s
+        queue-capacity: 4
+        core-thread-pool-size: 2
+        context-propagators:
+          - org.playground.sagaorchestrationpattern.config.MicrometerContextPropagator
+          - org.playground.sagaorchestrationpattern.config.RequestContextPropagator
+  bulkhead:
+    instances:
+      handleNewOrderV2:
+        max-concurrent-calls: 3
+        max-wait-duration: 1s
+
+management:
+  tracing:
+    baggage:
+      correlation:
+        fields:
+          - user-id
+          - tenant-id
+          - X-LE-CIF
+          - iv-user
+      remote-fields:
+        - user-id
+        - tenant-id
+        - X-LE-CIF
+        - iv-user
